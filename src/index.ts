@@ -1,0 +1,10 @@
+export * from './engine.js';
+export * from './geometry.js';
+export * from './material.js';
+export * from './presets.js';
+export * from './background.js';
+export * from './config.js';
+export * from './animate.js';
+export * from './element.js';
+export { fusionDefaults, fusionParameters, MAX_FUSION_MEMBERS, resolveFusion } from './fusion.js';
+export type { FusionMode, FusionSettings } from './fusion.js';

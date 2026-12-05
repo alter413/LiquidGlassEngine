@@ -1,0 +1,58 @@
+{
+  "name": "liquid-glass-engine",
+  "version": "0.2.0",
+  "description": "Procedural, framework-independent WebGL 2 liquid glass for the browser.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alter413/LiquidGlassEngine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alter413/LiquidGlassEngine/issues"
+  },
+  "sideEffects": false,
+  "types": "./dist/index.d.ts",
+  "module": "./dist/liquid-glass.js",
+  "browser": "./dist/liquid-glass.js",
+  "unpkg": "./dist/liquid-glass.global.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/liquid-glass.js"
+    },
+    "./global": "./dist/liquid-glass.global.js",
+    "./presets.json": "./dist/presets.json"
+  },
+  "files": [
+    "dist",
+    "docs/api.md",
+    "docs/integration.md",
+    "docs/materials.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "build:studio": "vite build",
+    "test:unit": "node --import tsx --test tests/*.test.ts",
+    "test:chrome": "playwright test",
+    "test": "npm run test:unit && npm run test:chrome",
+    "visual": "node scripts/visual.mjs",
+    "benchmark": "node scripts/benchmark.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.58",
+    "@types/node": "^22.20.7",
+    "esbuild": "^0.27.7",
+    "tsx": "^4.23.15",
+    "typescript": "5.9",
+    "vite": "^7.3.8"
+  }
+}

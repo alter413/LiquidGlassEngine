@@ -1,0 +1,103 @@
+{
+  "chrome": "158.0.8127.38",
+  "headed": true,
+  "date": "2026-12-03T23:11:02.839Z",
+  "runs": [
+    {
+      "quality": "high",
+      "count": 1,
+      "adaptive": false,
+      "dpr": 1,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "measuredFrames": 270,
+      "fps": 100,
+      "frameIntervalP95Ms": 10.1,
+      "cpuP50Ms": 0.1,
+      "cpuP95Ms": 0.2,
+      "gpuP50Ms": 0.46,
+      "rendered": [
+        960,
+        560
+      ],
+      "scale": 1,
+      "textures": 4
+    },
+    {
+      "quality": "high",
+      "count": 4,
+      "adaptive": false,
+      "dpr": 1,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "measuredFrames": 281,
+      "fps": 100,
+      "frameIntervalP95Ms": 10.1,
+      "cpuP50Ms": 0.1,
+      "cpuP95Ms": 0.2,
+      "gpuP50Ms": 2.78,
+      "rendered": [
+        960,
+        560
+      ],
+      "scale": 1,
+      "textures": 4
+    },
+    {
+      "quality": "high",
+      "count": 4,
+      "adaptive": true,
+      "dpr": 2,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "measuredFrames": 282,
+      "fps": 100,
+      "frameIntervalP95Ms": 10.1,
+      "cpuP50Ms": 0.1,
+      "cpuP95Ms": 0.2,
+      "gpuP50Ms": 7.94,
+      "rendered": [
+        1920,
+        1120
+      ],
+      "scale": 1,
+      "textures": 4
+    },
+    {
+      "quality": "low",
+      "count": 4,
+      "adaptive": false,
+      "dpr": 1,
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "measuredFrames": 281,
+      "fps": 100,
+      "frameIntervalP95Ms": 10.1,
+      "cpuP50Ms": 0.1,
+      "cpuP95Ms": 0.2,
+      "gpuP50Ms": 2.29,
+      "rendered": [
+        643,
+        375
+      ],
+      "scale": 0.67,
+      "textures": 4
+    },
+    {
+      "quality": "high",
+      "count": 4,
+      "adaptive": false,
+      "dpr": 1,
+      "scheduler": "reactive cap 60",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 (0x00002D05) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "measuredFrames": 169,
+      "fps": 60,
+      "frameIntervalP95Ms": 20.1,
+      "cpuP50Ms": 0.1,
+      "cpuP95Ms": 0.2,
+      "gpuP50Ms": 0.12,
+      "rendered": [
+        960,
+        560
+      ],
+      "scale": 1,
+      "textures": 4
+    }
+  ]
+}
