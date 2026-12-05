@@ -4,6 +4,21 @@ A TypeScript library for rendering refractive glass over images, video, and canv
 
 Glass shapes can be primitives, SVG paths, or custom contours. The shader samples the scene behind each shape, including glass layers already drawn there. Refraction works with zero blur. Edge dispersion splits the RGB sampling paths, and nearby shapes in the same fusion group can form one optical surface. The library has no runtime dependencies.
 
+## Add this with a coding agent
+
+Send this to a coding agent that has access to your project:
+
+~~~text
+Add Liquid Glass Engine to this project using the integration steps in
+https://github.com/alter413/LiquidGlassEngine#add-this-with-a-coding-agent
+Choose where it fits, make the code changes, and verify it in the running app.
+~~~
+
+1. Inspect the host project and apply the effect to the requested element. If none is named, choose one existing button, card, or navigation panel with a suitable backdrop. Start with the `classic` preset.
+2. Clone this repository outside the host project. With Node.js 20.19 or later, run `npm ci` and `npm pack`. Put the resulting archive in the host project's vendor directory and install it as a relative file dependency with the host's package manager, keeping the archive and lockfile together in the project. Without a bundler, copy the built `dist/liquid-glass.js` and the MIT license into the app and import the module directly. [Installation example](#install-in-an-application)
+3. Use a backdrop the app can supply as an image, video, or canvas. Mount the glass canvas behind the existing control, keep pointer and keyboard interaction on the control, align the glass after layout changes, and dispose of the engine on unmount. Keep the existing styling as a fallback if WebGL 2 or the backdrop is unavailable. [HTML example](examples/module.html) · [Integration guide](docs/integration.md)
+4. Run the host project's checks and open the affected screen in Google Chrome. Verify that the backdrop visibly bends at the edge, the glass stays aligned after resizing, and the original control still works. Report the changed files and the checks you ran.
+
 ## Optical gallery
 
 These are full-frame captures of Liquid Glass Engine running in Google Chrome. The engine refracts procedural Canvas backdrops. Select a frame to open it at full resolution.
