@@ -4,6 +4,30 @@ A TypeScript library for rendering refractive glass over images, video, and canv
 
 Glass shapes can be primitives, SVG paths, or custom contours. The shader samples the scene behind each shape, including glass layers already drawn there. Refraction works with zero blur. Edge dispersion splits the RGB sampling paths, and nearby shapes in the same fusion group can form one optical surface. The library has no runtime dependencies.
 
+## Optical gallery
+
+These are full-frame captures of Liquid Glass Engine running in Google Chrome. The engine refracts procedural Canvas backdrops. Select a frame to open it at full resolution.
+
+| Clear refraction | Edge dispersion |
+|---|---|
+| [![Clear glass bends diagonal ridges while keeping the center in focus](docs/gallery/clear-refraction.webp)](docs/gallery/clear-refraction.webp) | [![A glass capsule separates RGB around the edges of white letters](docs/gallery/edge-dispersion.webp)](docs/gallery/edge-dispersion.webp) |
+| A polished bevel bends the ribs while the center stays sharp at zero blur. | White lettering splits into color along the bevel. |
+
+| Frosted glass | Convex lens |
+|---|---|
+| [![A frosted squircle diffuses red and violet ribbons beneath it](docs/gallery/frosted-glass.webp)](docs/gallery/frosted-glass.webp) | [![A round convex lens enlarges a brass grid](docs/gallery/convex-lens.webp)](docs/gallery/convex-lens.webp) |
+| The satin surface softens the light passing through it. | Positive curvature enlarges the grid inside the lens. |
+
+| Concave lens | Liquid fusion |
+|---|---|
+| [![A concave lens compresses a blue radial pattern](docs/gallery/concave-lens.webp)](docs/gallery/concave-lens.webp) | [![Three glass shapes meet and refract lines across a continuous surface](docs/gallery/liquid-fusion.webp)](docs/gallery/liquid-fusion.webp) |
+| Negative curvature compresses the rings of a radial target. | Three shapes join with continuous highlights and refraction across the bridges. |
+
+| Thick crystal | Smoke glass |
+|---|---|
+| [![Two overlapping crystal shapes reflect amber light along thick bevels](docs/gallery/thick-crystal.webp)](docs/gallery/thick-crystal.webp) | [![Dark tinted glass attenuates light from a warm striped backdrop](docs/gallery/smoke-glass.webp)](docs/gallery/smoke-glass.webp) |
+| A thick bevel reveals a second internal reflection where the light grazes the glass. | Absorption darkens the scene beneath a smoked, tinted surface. |
+
 ## Run Studio
 
 Use Node.js 20.19 or later.
