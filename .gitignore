@@ -1,0 +1,19 @@
+node_modules/
+test-results/
+test-results-engine/
+playwright-report/
+*.local
+dist/
+dist-studio/
+*.tgz
+/Liquid Glass Studio.html
+/studio/assets/references/
+/artifacts/*
+!/artifacts/optical-motion-final/
+/artifacts/optical-motion-final/*
+!/artifacts/optical-motion-final/chromatic-sheet.jpg
+!/artifacts/optical-motion-final/fusion-sheet.jpg
+!/artifacts/optical-motion-final/chromatic.webm
+!/artifacts/optical-motion-final/fusion.webm
+!/artifacts/benchmark.json
+!/artifacts/benchmark-optics-update.json
