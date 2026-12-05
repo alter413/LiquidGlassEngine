@@ -1,8 +1,8 @@
-# Интеграция в интерфейсы
+# Integration guide
 
-## Привязка стекла к HTML-элементу
+## Align glass with an HTML control
 
-Поместите Canvas и кнопку в один контейнер. Контейнеру задайте `position: relative`, Canvas растяните на весь контейнер и назначьте `pointer-events: none`. Кнопку положите поверх Canvas и оставьте ей видимый фокус.
+Put the canvas and the control in a container with `position: relative`. Stretch the canvas across the container and give it `pointer-events: none`. Position the control above it and keep its keyboard focus visible.
 
 ~~~js
 function syncGlass(element, canvas, glass) {
@@ -17,24 +17,24 @@ function syncGlass(element, canvas, glass) {
 }
 ~~~
 
-Вызывайте `syncGlass` после изменения размеров или положения элемента. `ResizeObserver` подходит для изменений размеров. При прокрутке контейнера или перемещении элементов без изменения размеров вызов потребуется отдельно. Для указателя используйте те же координаты относительно Canvas в `engine.setPointer(x, y)`. При уходе указателя передайте третьим аргументом `false`.
+Call `syncGlass()` when the control moves or resizes. A `ResizeObserver` handles size changes. Call it separately when scrolling or layout changes move the control without resizing it. Convert pointer coordinates into the same canvas-relative space for `engine.setPointer(x, y)`. When the pointer leaves, pass `false` as the third argument.
 
-Во фреймворке храните `engine` и `glass` рядом с DOM-ссылками компонента. Инициализируйте их после появления Canvas, обновляйте через `glass.update()` и очищайте через `engine.dispose()` при размонтировании.
+In a framework component, keep references to the engine and its objects alongside the canvas ref. Initialize them once the canvas is mounted, apply changes with `glass.update()`, and call `engine.dispose()` on unmount.
 
-## Собственный цикл отрисовки
+## Render on your own schedule
 
-Если приложение само обновляет кадры, передайте `autoStart: false`. Нарисуйте сцену в фоновый Canvas и вызовите `engine.refreshBackground()`. Затем вызовите `engine.render(time)` с временем кадра в миллисекундах. Геометрию можно обновить непосредственно перед рендером. Если фон меняется редко, оставьте движок в автоматическом режиме и обновляйте источник по мере необходимости.
+Pass `autoStart: false` if the host application already owns the frame loop. Draw the background to a source canvas, call `engine.refreshBackground()`, and call `engine.render(time)` with the frame time in milliseconds. Apply object updates before rendering. If your background changes infrequently, the automatic mode can render only when needed.
 
-При передаче `WebGLTexture` источник и стекло должны использовать один контекст. `textureBackground()` принимает функцию, которой движок передаёт этот контекст. При восстановлении контекста приложение должно заново создать собственную текстуру. Внешнюю текстуру удаляет её владелец.
+An external `WebGLTexture` must belong to the same context as the engine. `textureBackground()` takes a callback that receives that context. Recreate owned textures when the context is restored. The application remains responsible for deleting them.
 
-## Видео и настольные приложения
+## Video and desktop applications
 
-`videoBackground(video)` читает кадры из `HTMLVideoElement`, которым управляет приложение. Используйте `setBackground()` при смене источника. Для локального файла можно создать Blob URL, а после использования освободить его через `URL.revokeObjectURL()`.
+`videoBackground(video)` reads frames from an `HTMLVideoElement` that the host controls. Use `setBackground()` to switch sources. For a local file, create a Blob URL and release it with `URL.revokeObjectURL()` after use.
 
-В Electron подключайте библиотеку в renderer-процессе, в Tauri используйте её во фронтенде WebView. Проверяйте возможность создать `webgl2` на целевом устройстве. Вариант оформления при недоступном контексте задаёт приложение.
+In Electron, use the library in the renderer process. In Tauri, import it from the web frontend. Check that the target environment can create a `webgl2` context and provide an appropriate UI when WebGL 2 is unavailable. Native controls outside the WebView cannot supply pixels to this engine directly.
 
-## Перенос настроек
+## Restore a scene from JSON
 
-Сохраните сцену в Studio через **Export JSON** и прочитайте через `parseConfig(json)`. Передайте `settings`, `fusion` и `lights` в конструктор, а для каждого элемента `objects` вызовите `engine.add()`. Затем восстановите `fusionLinks` по индексам добавленных объектов. Изображение и видео не входят в JSON. В приложении подберите конкретный файл или поток по значению `background`.
+Save a scene in Studio with **Export JSON** and pass the text to `parseConfig(json)`. Pass `settings`, `fusion`, and `lights` to the constructor. Call `engine.add()` for each entry in `objects` and restore `fusionLinks` by looking up the returned objects by index. The file stores the backdrop identifier. Resolve that name to an actual media source in your application.
 
-[Движок и сцена](api.md#движок-и-сцена) · [Все параметры материала](materials.md)
+[Engine and scene API](api.md#engine-and-scene) · [Material settings](materials.md)

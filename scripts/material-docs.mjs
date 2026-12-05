@@ -1,36 +1,41 @@
 import { writeFile } from 'node:fs/promises';
 import { materialParameters } from '../src/material.ts';
 
+const code = value => String.fromCharCode(96) + value + String.fromCharCode(96);
+
 const lines = [
-  '# Параметры материала',
+  '# Material parameters',
   '',
-  'Коэффициенты валидируются и ограничиваются диапазоном при передаче в движок. Цвет задаётся строкой `#rrggbb`. Нулевое значение выключает соответствующий вклад, если его диапазон допускает ноль. Основные физические исключения — IOR 1 для отсутствия изгиба луча и насыщенность, контраст и яркость 1 для исходного изображения.',
+  'The engine clamps numeric values to the ranges below. Supply colors as `#rrggbb`. For a neutral color adjustment, set saturation, contrast, and brightness to 1. An IOR of 1 represents the same index as the surrounding air. A zero value removes the contribution of effects such as blur, reflection, and dispersion.',
   '',
   ...Object.entries(Object.groupBy(Object.entries(materialParameters), ([, parameter]) => parameter.group)).flatMap(([group, entries]) => [
     '## ' + group,
     '',
-    '| Поле | По умолчанию | Диапазон | Шаг | Назначение |',
+    '| Field | Default | Range | Step | Effect |',
     '|---|---:|---|---:|---|',
     ...entries.map(([key, parameter]) => {
-      const range = parameter.kind === 'number' ? `${parameter.min}…${parameter.max}${parameter.unit ? ' ' + parameter.unit : ''}` : '#rrggbb';
-      return `| \`${key}\` | ${parameter.default} | ${range} | ${parameter.kind === 'number' ? parameter.step : '—'} | ${parameter.description} |`;
+      const numeric = parameter.kind === 'number';
+      const range = numeric ? [parameter.min + '–' + parameter.max, parameter.unit].filter(Boolean).join(' ') : '#rrggbb';
+      return '| ' + [code(key), parameter.default, range, numeric ? parameter.step : '—', parameter.description].join(' | ') + ' |';
     }),
     '',
   ]),
-  '## Настройки рендера',
+  '## Render settings',
   '',
-  '| Поле | По умолчанию | Диапазон | Назначение |',
+  '| Field | Default | Range | Effect |',
   '|---|---:|---|---|',
-  '| `quality` | high | low, medium, high, ultra | Базовый масштаб, выборка для размытия, разрешение сложных SDF. |',
-  '| `resolutionScale` | 1 | 0.25…2 | Множитель размеров framebuffer с учётом DPR. |',
-  '| `textureScale` | 1 | 0.25…2 | Множитель длины стороны текстур сложных контуров. |',
-  '| `maxFPS` | 60 | 1…120 | Верхний предел кадров в реактивном цикле. Ручной вызов `render()` выполняется сразу. |',
-  '| `adaptive` | false | true, false | Плавно уменьшает разрешение при превышении бюджета кадра. |',
-  '| `animation` | true | true, false | Управляет временем шейдера, рябью и движением блика вслед за указателем. |',
+  '| `quality` | high | low, medium, high, ultra | Sets the base render scale, blur sampling, and rasterized SDF resolution. |',
+  '| `resolutionScale` | 1 | 0.25–2 | Scales the framebuffer dimensions after accounting for device pixel ratio. |',
+  '| `textureScale` | 1 | 0.25–2 | Scales the texture dimensions for complex contours. |',
+  '| `maxFPS` | 60 | 1–120 | Caps automatic rendering. Explicit `render()` calls run immediately. |',
+  '| `adaptive` | false | true, false | Lowers the render scale when sustained frame times exceed the budget. |',
+  '| `animation` | true | true, false | Controls shader time, ripples, and pointer-driven highlight motion. |',
   '',
-  '## Освещение',
+  '## Lighting',
   '',
-  'В каждой сцене поддерживаются четыре источника. `x` и `y` задаются в долях ширины и высоты, от −5 до 6. `z` задаёт высоту от 0.04 до 5, по умолчанию 0.5. `intensity` использует диапазон 0…4 с начальным значением 1. `softness` использует диапазон 0…1 с начальным значением 0.35. Цвет по умолчанию белый. В новой сцене без переданного массива движок создаёт два направленных источника.',
+  'A scene supports up to four lights. For point lights, `x` and `y` are fractions of the scene dimensions. For directional lights, they define a direction vector. Components are clamped to −5 through 6. `z` sets elevation from 0.04 to 5 and defaults to 0.5. `intensity` ranges from 0 to 4 and defaults to 1. `softness` ranges from 0 to 1 and defaults to 0.35. Lights are white by default. The engine supplies two lights when no array is passed.',
+  '',
+  'See the [fusion settings](api.md#liquid-metaballs) for controls that apply to groups of objects.',
   '',
 ];
 await writeFile('docs/materials.md', lines.join(String.fromCharCode(10)));

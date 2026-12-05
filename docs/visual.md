@@ -1,19 +1,19 @@
-# Визуальные проверки
+# Visual checks
 
-## Дисперсия
+## Dispersion
 
-В Chromatic Optics фаска проходит по белым символам и цветным образцам. Цветовые контуры появляются возле границы и перемещаются вместе с преломлёнными деталями фона. При отключении эффекта геометрическое искажение сохраняется. Пиксельный тест отдельно проверяет чистый центр, изменение только выбранного канала и нулевое смещение при нулевом лимите.
+In Chromatic Optics, the bevel passes across white symbols and colored samples. The color fringes appear near the boundary and follow the refracted detail. With dispersion disabled, the background still bends. A pixel test checks the clean center, individual RGB offsets, and zero displacement when the shift limit is zero.
 
-[Последовательность кадров](../artifacts/optical-motion-final/chromatic-sheet.jpg) · [Запись](../artifacts/optical-motion-final/chromatic.webm)
+[Frames](../artifacts/optical-motion-final/chromatic-sheet.jpg) · [Recording](../artifacts/optical-motion-final/chromatic.webm)
 
-## Слияние
+## Fusion
 
-В серии Liquid Fusion третья, повёрнутая фигура сначала находится отдельно, затем присоединяется к общему контуру и выходит из него. Шейдер использует расстояние до объединённой поверхности, поэтому перемычка и остальное стекло попадают в один проход. На медиальной линии перемычки вес оптической нормали уменьшается, чтобы слабый градиент поля не создавал яркий внутренний блик.
+The Liquid Fusion recording starts with two connected shapes and a separate rotated shape. As the third shape moves closer, it joins the contour and then separates again. The shader evaluates the distance to the merged surface, so it shades the bridge and the rest of the body in a single pass. At the middle of the bridge, the shader dampens the normal when the field gradient weakens. This prevents a sharp highlight inside the glass.
 
-[Последовательность кадров](../artifacts/optical-motion-final/fusion-sheet.jpg) · [Запись](../artifacts/optical-motion-final/fusion.webm)
+[Frames](../artifacts/optical-motion-final/fusion-sheet.jpg) · [Recording](../artifacts/optical-motion-final/fusion.webm)
 
-## Воспроизведение
+## Reproduce the checks
 
-С установленным Google Chrome запустите `npm run dev`, а в другом терминале выполните `node scripts/optical-motion.mjs`. Для проверки автономной страницы можно указать её путь в `LIQUID_GLASS_FILE`. Браузерные тесты запускаются через `npm run test:chrome`.
+With Google Chrome installed, run `npm run dev` and then `node scripts/optical-motion.mjs` in another terminal. Set `LIQUID_GLASS_FILE` to test the standalone HTML. Run the browser test suite with `npm run test:chrome`.
 
-Сравнительные сцены в публичной сборке используют контрольные рендеры проекта. Для локального сравнения со своими фотографиями поместите JPEG `1.jpg`–`7.jpg` в `studio/assets/references/` и перезапустите сервер. Эта папка исключена из публикации.
+The public comparison scenes use baseline renders produced by the project. To use your own comparison images locally, add JPEGs named `1.jpg` through `7.jpg` to `studio/assets/references/` and restart the server. Git ignores that directory.

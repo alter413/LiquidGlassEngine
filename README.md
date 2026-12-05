@@ -1,12 +1,12 @@
 # Liquid Glass Engine
 
-Liquid Glass Engine рисует преломляющее стекло поверх изображения, видео или Canvas. Слой WebGL 2 можно расположить под HTML-кнопкой, карточкой или панелью. Движок написан на TypeScript и работает без фреймворка и зависимостей времени исполнения.
+A TypeScript library for rendering refractive glass over images, video, and canvas content. Place its WebGL 2 canvas behind HTML controls, or use it as an optical layer in a canvas-based application.
 
-Форма стекла задаётся примитивом, SVG-путём или пользовательским контуром. Фаска и кривизна смещают выборку фона даже при нулевом размытии. У краёв можно включить раздельное преломление RGB. Соседние фигуры одной группы могут соединяться в общую поверхность и преломлять фон за перемычкой.
+Glass shapes can be primitives, SVG paths, or custom contours. The shader samples the scene behind each shape, including glass layers already drawn there. Refraction works with zero blur. Edge dispersion splits the RGB sampling paths, and nearby shapes in the same fusion group can form one optical surface. The library has no runtime dependencies.
 
-## Попробовать Studio
+## Run Studio
 
-Откройте автономный HTML из [GitHub Releases](https://github.com/alter413/LiquidGlassEngine/releases) в Google Chrome. Эта сборка работает с диска. Для запуска из исходников установите Node.js 20.19 или новее:
+Use Node.js 20.19 or later.
 
 ~~~sh
 git clone https://github.com/alter413/LiquidGlassEngine.git
@@ -15,17 +15,17 @@ npm ci
 npm run dev
 ~~~
 
-Страница доступна на [localhost:4173](http://127.0.0.1:4173/). В **Chromatic Optics** проведите краем стекла по белым буквам и сравните результат с выключенной дисперсией. В **Liquid Fusion** сдвиньте фигуры друг к другу и затем разведите их. Инспектор меняет материал и геометрию прямо на сцене. **Export JSON** сохраняет сцену, **Get code** показывает код подключения. **Compare reference** сравнивает результат с контрольными кадрами движка.
+Open [Studio on localhost](http://127.0.0.1:4173/) in Google Chrome. In **Chromatic Optics**, move the glass edge across the white symbols and toggle dispersion. In **Liquid Fusion**, drag the shapes together and pull them apart. The inspector updates the scene as you edit it. Use **Export JSON** to save the scene or **Get code** to copy an integration example. **Compare reference** shows the live result beside a baseline render.
 
-## Установка в приложение
+## Install in an application
 
-Скачайте архив пакета со страницы релизов. Команда `npm pack` в клоне репозитория собирает тот же формат после установки зависимостей через `npm ci`.
+Run `npm pack` in the checkout after installing dependencies. Install the resulting archive in your application.
 
 ~~~sh
 npm install ./liquid-glass-engine-0.2.0.tgz
 ~~~
 
-Добавьте на страницу `<canvas id="scene" style="width:100%;height:320px"></canvas>`. Замените путь к изображению в примере на источник фона вашего интерфейса.
+Add `<canvas id="scene" style="width: 100%; height: 320px"></canvas>` to your page. Replace the image URL with your own backdrop.
 
 ~~~js
 import { LiquidGlassEngine, imageBackground, getPreset } from 'liquid-glass-engine';
@@ -41,41 +41,41 @@ const glass = engine.add({
 });
 
 glass.update({ x: 48, material: { dispersion: 0.18 } });
-// При размонтировании вызовите engine.dispose().
+// Call engine.dispose() when the scene is removed.
 ~~~
 
-Координаты и размеры задаются в CSS-пикселях относительно Canvas. Для страницы без сборщика есть `dist/liquid-glass.js` с ESM-экспортами и `dist/liquid-glass.global.js` с объектом `window.LiquidGlass`. Вызов `defineLiquidGlassElement()` регистрирует `<liquid-glass>` для одиночного элемента. У него есть атрибуты `src`, `preset` и `radius`. Дочерние элементы попадают в обычный HTML-слот.
+Positions and sizes are in CSS pixels relative to the canvas. For a page without a bundler, `dist/liquid-glass.js` is an ES module and `dist/liquid-glass.global.js` exposes `window.LiquidGlass`. Call `defineLiquidGlassElement()` to register `<liquid-glass>`. The element accepts `src`, `preset`, and `radius`. Its children remain regular, interactive HTML.
 
-## Как настраивать
+## Configure the glass
 
-| Параметр | Что меняет |
+| Setting | What it changes |
 |---|---|
-| `thickness`, `ior` | Длину пути луча внутри стекла и силу преломления. |
-| `curvature`, `refractionWidth` | Кривизну центральной линзы и ширину перехода к фаске. Отрицательная кривизна даёт вогнутую линзу. |
-| `frost`, `blur` | Рассеивание и размытие проходящего изображения. |
-| `tint`, `tintStrength`, `absorption` | Цветовой фильтр и ослабление света в толще материала. |
-| `reflection`, `fresnel`, `highlight` | Отражения и блики на поверхности, особенно под скользящим углом. |
-| `dispersionEnabled`, `dispersion`, `dispersionWidth` | Выключатель, интенсивность и ширину зоны цветового расщепления. |
-| `shape` | Силуэт. Поддерживаются радиусы по углам, SVG, отверстия, объединение, вычитание и морфинг. |
+| `thickness`, `ior` | Ray travel distance and the amount of refraction. |
+| `curvature`, `refractionWidth` | The lens profile and the transition to the bevel. Negative curvature gives a concave lens. |
+| `frost`, `blur` | Light scattering and the softness of the transmitted image. |
+| `tint`, `tintStrength`, `absorption` | Color filtering and how much light the material absorbs. |
+| `reflection`, `fresnel`, `highlight` | Reflections and the brightness of grazing highlights. |
+| `dispersionEnabled`, `dispersion`, `dispersionWidth` | Whether RGB channels separate, how far they shift, and how wide the effect is at the edge. |
+| `shape` | The outline, including independent corner radii, SVG paths, cutouts, unions, and morphs. |
 
-Начните с одного из 30 пресетов и передайте только изменившиеся поля в `glass.update()`. Для слияния у объектов должно быть совпадающее непустое `fusionGroup`. `engine.setFusion({ mode: 'proximity' })` соединяет их по мере сближения. Режим `manual` использует пары, заданные через `engine.setFusionLink(a, b, true)`. Значение `false` удаляет связь. [Все параметры материала](docs/materials.md) · [API, фигуры и слияние](docs/api.md)
+Start with one of the 30 presets and pass changed fields to `glass.update()`. To fuse objects, assign them the same nonempty `fusionGroup`. `engine.setFusion({ mode: 'proximity' })` joins them when they approach. In `manual` mode, `engine.setFusionLink(a, b, true)` connects a pair and `false` removes the link. [Material settings](docs/materials.md) · [API, shapes, and fusion](docs/api.md)
 
-## Как встраивать
+## Embed it in an interface
 
-Расположите Canvas под обычными HTML-элементами. Привязывайте стеклянную фигуру к прямоугольнику кнопки или карточки, вычитая начало координат Canvas. Используйте один экземпляр движка на сцену и обновляйте координаты после изменения раскладки. Текст, фокус и обработчики кликов остаются у HTML. [HTML-кнопка](examples/module.html) · [Web Component](examples/component.html)
+Place the canvas behind your HTML controls. Use the difference between the control's bounding rectangle and the canvas rectangle to position the glass. Use one engine per scene and update its objects when the layout changes. The HTML controls handle text, focus, and clicks. [HTML button example](examples/module.html) · [Web Component example](examples/component.html)
 
-В Canvas-приложении передайте отрисованный вами фон через `mediaBackground()`. В WebGL-приложении можно использовать `textureBackground()` для текстуры из того же контекста. Движок не считывает произвольные DOM-пиксели из-под Canvas. Для видео есть `videoBackground()`, для изображения с другого origin требуется CORS. [Источники фона](docs/api.md#источники-фона)
+Use `mediaBackground()` for a canvas you draw yourself, `videoBackground()` for an HTML video element, or `textureBackground()` for a texture in the same WebGL 2 context. The engine can refract pixels from the supplied source. Arbitrary DOM pixels behind the canvas are unavailable to it. Cross-origin images need CORS permission. [Background sources](docs/api.md#background-sources)
 
-В Electron, Tauri и других WebView библиотека работает в веб-слое при наличии WebGL 2. Создавайте движок после появления Canvas и освобождайте его при закрытии окна или смене маршрута. [Руководство по интеграции](docs/integration.md)
+For Electron, Tauri, or another WebView, run the engine in the web layer and check that the target supports WebGL 2. Create it after the canvas mounts and dispose of it when the window or route closes. [Integration guide](docs/integration.md)
 
-## Сборка и тесты
+## Build and test
 
-| Команда | Результат |
+| Command | Output |
 |---|---|
-| `npm run build` | JavaScript, декларации TypeScript и JSON-пресеты в `dist/`. |
-| `npm run build:studio` | Статическая демонстрация в `dist-studio/`. |
-| `node scripts/build-standalone.mjs` | Один HTML-файл со встроенными ресурсами после сборки Studio. |
-| `npm run typecheck` | Проверка TypeScript. |
-| `npm test` | Модульные тесты и проверки в установленном Google Chrome. |
+| `npm run build` | JavaScript bundles, TypeScript declarations, and JSON presets in `dist/`. |
+| `npm run build:studio` | Static Studio build in `dist-studio/`. |
+| `node scripts/build-standalone.mjs` | A single HTML file with embedded assets, built from `dist-studio/`. |
+| `npm run typecheck` | TypeScript checks. |
+| `npm test` | Unit tests and browser tests in an installed copy of Google Chrome. |
 
-[Визуальные проверки](docs/visual.md) · [Бенчмарк](docs/performance.md) · [Лицензия MIT](LICENSE)
+[Visual checks](docs/visual.md) · [Performance](docs/performance.md) · [MIT License](LICENSE)
